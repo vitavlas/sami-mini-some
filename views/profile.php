@@ -126,8 +126,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['change-password'])) {
         $patterns,
         [
             'password' => $input_data['newPassword'],
-            ]
-        );
+        ]
+    );
 
     if (!$validated['isValid']) {
         $errors = array_merge($errors, $validated['errors']);
@@ -191,13 +191,28 @@ $stmt->close();
 <section class="post-form">
     <h2 class="section-title">Oma profiili</h2>
 
-    <?php if ($user): ?>
-        <p>Nimi: <?= htmlspecialchars($user['name']) ?></p>
-        <p>Käyttäjätunnus: <?= htmlspecialchars($user['username']) ?></p>
-        <p>Sähköposti: <?= htmlspecialchars($user['email']) ?></p>
-    <?php else: ?>
-        <p>Käyttäjää ei löytynyt.</p>
-    <?php endif; ?>
+    <div class="profile-section">
+        <?php if ($user): ?>
+            <div class="profile-card">
+                <div class="profile-card-info">
+                    <h3 class="profile-card-title"><?= htmlspecialchars($user['name']) ?></h3>
+                    <div class="profile-card-details">
+                        <div class="profile-card-field">
+                            <span class="profile-card-label">Käyttäjätunnus</span>
+                            <p class="profile-card-username">@<?= htmlspecialchars($user['username']) ?></p>
+                        </div>
+
+                        <div class="profile-card-field">
+                            <span class="profile-card-label">Sähköposti</span>
+                            <p class="profile-card-email"><?= htmlspecialchars($user['email']) ?></p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        <?php else: ?>
+            <p>Käyttäjää ei löytynyt.</p>
+        <?php endif; ?>
+    </div>
 
     <h3 class="section-title">Muokkaa profiilia</h3>
 
@@ -215,45 +230,47 @@ $stmt->close();
         </div>
     <?php endif; ?>
 
-    <div class="form-wrapper">
-        <form action="<?= htmlspecialchars($_SERVER['SCRIPT_NAME']) ?>?page=profile" method="POST" name="update_profile">
-            <div class="form-field">
-                <label class="form-label" for="profile-name">Nimi</label>
-                <input
-                    class="form-input"
-                    type="text"
-                    id="profile-name"
-                    name="name"
-                    value="<?= htmlspecialchars($user['name']) ?>"
-                    required>
-            </div>
+    <div class="profile-section">
+        <div class="form-wrapper profile-form-card">
+            <form action="<?= htmlspecialchars($_SERVER['SCRIPT_NAME']) ?>?page=profile" method="POST" name="update_profile">
+                <div class="form-field">
+                    <label class="form-label" for="profile-name">Nimi</label>
+                    <input
+                        class="form-input"
+                        type="text"
+                        id="profile-name"
+                        name="name"
+                        value="<?= htmlspecialchars($user['name']) ?>"
+                        required>
+                </div>
 
-            <div class="form-field">
-                <label class="form-label" for="profile-username">Käyttäjätunnus</label>
-                <input
-                    class="form-input"
-                    type="text"
-                    id="profile-username"
-                    name="username"
-                    value="<?= htmlspecialchars($user['username']) ?>"
-                    required>
-            </div>
+                <div class="form-field">
+                    <label class="form-label" for="profile-username">Käyttäjätunnus</label>
+                    <input
+                        class="form-input"
+                        type="text"
+                        id="profile-username"
+                        name="username"
+                        value="<?= htmlspecialchars($user['username']) ?>"
+                        required>
+                </div>
 
-            <div class="form-field">
-                <label class="form-label" for="profile-email">Sähköposti</label>
-                <input
-                    class="form-input"
-                    type="email"
-                    id="profile-email"
-                    name="email"
-                    value="<?= htmlspecialchars($user['email']) ?>"
-                    required>
-            </div>
+                <div class="form-field">
+                    <label class="form-label" for="profile-email">Sähköposti</label>
+                    <input
+                        class="form-input"
+                        type="email"
+                        id="profile-email"
+                        name="email"
+                        value="<?= htmlspecialchars($user['email']) ?>"
+                        required>
+                </div>
 
-            <button class="form-button" type="submit" name="update-profile">
-                Tallenna muutokset
-            </button>
-        </form>
+                <button class="form-button" type="submit" name="update-profile">
+                    Tallenna muutokset
+                </button>
+            </form>
+        </div>
     </div>
 
     <h3 class="section-title">Vaihda salasana</h3>
@@ -272,53 +289,57 @@ $stmt->close();
         </div>
     <?php endif; ?>
 
-    <div class="form-wrapper">
-        <form action="<?= htmlspecialchars($_SERVER['SCRIPT_NAME']) ?>?page=profile" method="POST" name="change_password">
-            <div class="form-field">
-                <label class="form-label" for="current-password">Nykyinen salasana</label>
-                <input
-                    class="form-input"
-                    type="password"
-                    id="current-password"
-                    name="current-password"
-                    required>
-            </div>
+    <div class="profile-section">
+        <div class="form-wrapper profile-form-card">
+            <form action="<?= htmlspecialchars($_SERVER['SCRIPT_NAME']) ?>?page=profile" method="POST" name="change_password">
+                <div class="form-field">
+                    <label class="form-label" for="current-password">Nykyinen salasana</label>
+                    <input
+                        class="form-input"
+                        type="password"
+                        id="current-password"
+                        name="current-password"
+                        required>
+                </div>
 
-            <div class="form-field">
-                <label class="form-label" for="new-password">Uusi salasana</label>
-                <input
-                    class="form-input"
-                    type="password"
-                    id="new-password"
-                    name="new-password"
-                    required>
-            </div>
+                <div class="form-field">
+                    <label class="form-label" for="new-password">Uusi salasana</label>
+                    <input
+                        class="form-input"
+                        type="password"
+                        id="new-password"
+                        name="new-password"
+                        required>
+                </div>
 
-            <div class="form-field">
-                <label class="form-label" for="confirm-password">Vahvista uusi salasana</label>
-                <input
-                    class="form-input"
-                    type="password"
-                    id="confirm-password"
-                    name="confirm-password"
-                    required>
-            </div>
+                <div class="form-field">
+                    <label class="form-label" for="confirm-password">Vahvista uusi salasana</label>
+                    <input
+                        class="form-input"
+                        type="password"
+                        id="confirm-password"
+                        name="confirm-password"
+                        required>
+                </div>
 
-            <button class="form-button" type="submit" name="change-password">
-                Vaihda salasana
-            </button>
-        </form>
+                <button class="form-button form-button--alert" type="submit" name="change-password">
+                    Vaihda salasana
+                </button>
+            </form>
+        </div>
     </div>
 
     <h3 class="section-title">Omat julkaisut</h3>
 
-    <div class="card-list">
-        <?php if ($postsResult->num_rows > 0): ?>
-            <?php while ($row = $postsResult->fetch_assoc()): ?>
-                <?php include BASE_PATH . '/includes/card.php'; ?>
-            <?php endwhile; ?>
-        <?php else: ?>
-            <p>Et ole vielä julkaissut mitään.</p>
-        <?php endif; ?>
+    <div class="profile-section">
+        <div class="card-list profile-posts">
+            <?php if ($postsResult->num_rows > 0): ?>
+                <?php while ($row = $postsResult->fetch_assoc()): ?>
+                    <?php include BASE_PATH . '/includes/card.php'; ?>
+                <?php endwhile; ?>
+            <?php else: ?>
+                <p>Et ole vielä julkaissut mitään.</p>
+            <?php endif; ?>
+        </div>
     </div>
 </section>

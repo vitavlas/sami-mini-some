@@ -41,7 +41,7 @@
                 <nav>
                     <ul class="menu">
                         <li>
-                            <a href="index.php?page=home" class="menu-link">Julkaisut</a>
+                            <a href="index.php?page=home" class="menu-link <?= isset($_SESSION['user_id']) ? 'menu-link--active' : '' ?>">Julkaisut</a>
                         </li>
                         <li>
                             <a href="index.php?page=new-post" class="menu-link">Uusi julkaisu</a>
@@ -52,8 +52,8 @@
                                 <a href="index.php?page=logout" class="menu-link">Kirjaudu ulos</a>
 
                             <?php else: ?>
-                                <a href="index.php?page=login" class="menu-link">Kirjaudu sisään</a>
-                                
+                                <a href="index.php?page=login" class="menu-link menu-link--login">Kirjaudu sisään</a>
+
                             <?php endif; ?>
                         </li>
                     </ul>
